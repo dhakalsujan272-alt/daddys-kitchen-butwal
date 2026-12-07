@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flawless Detail | Dallas Luxury Auto Detailing & Ceramic Coating</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #06080d;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .heading { font-family: 'Outfit', sans-serif; }
+    .cyan-gradient { background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); }
+    .cyan-text {
+      background: linear-gradient(135deg, #22d3ee 0%, #60a5fa 60%, #e0f2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glass-card {
+      background: rgba(12, 17, 28, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 20px 45px -15px rgba(6, 182, 212, 0.28);
+    }
+    .card-inner { transform: translateZ(20px); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 w-full z-50 bg-[#06080d]/85 backdrop-blur-lg border-b border-cyan-500/20">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <div>
+        <span class="heading text-xl sm:text-2xl font-extrabold tracking-tight cyan-text">FLAWLESS DETAIL</span>
+        <p class="text-[10px] tracking-[0.25em] text-slate-400 uppercase">Dallas • Texas</p>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <a href="#packages" class="hover:text-cyan-300 transition">Packages</a>
+        <a href="#quote" class="hover:text-cyan-300 transition">Instant Quote</a>
+        <a href="#contact" class="hover:text-cyan-300 transition">Contact</a>
+      </nav>
+      <a href="tel:+12142805920"
+         class="cyan-gradient text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg shadow-cyan-500/25 hover:scale-105 transition">
+        Call (214) 280-5920
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative z-10 min-h-screen flex items-center pt-32 pb-16 px-5">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal active">
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-medium mb-6">
+          <span>★ 265+ 5-Star Google Reviews</span>
+          <span>•</span>
+          <span>Dallas, TX Mobile & Studio Detailing</span>
+        </div>
+        <h1 class="heading text-4xl sm:text-6xl font-extrabold leading-[1.08] mb-6">
+          Showroom Gloss & <span class="cyan-text">Ceramic Protection</span> in Dallas
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+          From multi-stage paint correction and 5-year ceramic coatings to deep interior restoration—we bring mirror-finish perfection to your vehicle.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#quote"
+             class="cyan-gradient text-slate-950 font-bold px-7 py-4 rounded-full text-sm sm:text-base shadow-xl shadow-cyan-500/25 hover:scale-[1.03] transition">
+            Get Instant Quote
+          </a>
+          <a href="#packages"
+             class="px-7 py-4 rounded-full border border-cyan-400/30 bg-slate-950/60 backdrop-blur text-slate-200 hover:border-cyan-300 text-sm sm:text-base transition">
+            View Detailing Packages
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D Showcase Card -->
+      <div class="reveal active">
+        <div class="tilt-card glass-card rounded-3xl p-3.5 shadow-2xl">
+          <div class="card-inner">
+            <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=80"
+                 alt="Ceramic Coating Car Detailing Dallas"
+                 class="w-full h-[380px] sm:h-[420px] object-cover rounded-2xl" />
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-cyan-300 font-semibold">Mon – Sat • 8 AM – 6 PM</p>
+                <p class="text-sm text-slate-300 mt-1">Certified Paint Correction & Ceramic Specialists</p>
+              </div>
+              <span class="heading text-xl font-extrabold cyan-text">DALLAS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailing Packages -->
+  <section id="packages" class="relative z-10 py-24 px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-cyan-400 font-semibold mb-2">Detailing Menu</p>
+        <h2 class="heading text-3xl sm:text-5xl font-extrabold">Signature Protection Packages</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
+          <div class="card-inner">
+            <div class="flex justify-between items-baseline mb-2">
+              <h3 class="heading text-2xl font-bold text-cyan-200">Full Interior & Exterior Detail</h3>
+              <span class="font-bold text-cyan-400">$249+</span>
+            </div>
+            <p class="text-sm text-slate-400">Foam hand wash, iron decontamination, clay bar treatment, steam interior sanitize, and leather conditioning.</p>
+          </div>
+        </div>
+
+        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
+          <div class="card-inner">
+            <div class="flex justify-between items-baseline mb-2">
+              <h3 class="heading text-2xl font-bold text-cyan-200">1-Step Paint Enhancement</h3>
+              <span class="font-bold text-cyan-400">$499+</span>
+            </div>
+            <p class="text-sm text-slate-400">Removes up to 70% of swirl marks and light scratches, restoring deep gloss with 12-month sealant.</p>
+          </div>
+        </div>
+
+        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
+          <div class="card-inner">
+            <div class="flex justify-between items-baseline mb-2">
+              <h3 class="heading text-2xl font-bold text-cyan-200">5-Year Ceramic Coating</h3>
+              <span class="font-bold text-cyan-400">$999+</span>
+            </div>
+            <p class="text-sm text-slate-400">9H hydrophobic ceramic armor for extreme UV resistance, chemical protection, and effortless washing.</p>
+          </div>
+        </div>
+
+        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
+          <div class="card-inner">
+            <div class="flex justify-between items-baseline mb-2">
+              <h3 class="heading text-2xl font-bold text-cyan-200">Showroom Concours Package</h3>
+              <span class="font-bold text-cyan-400">$1,499+</span>
+            </div>
+            <p class="text-sm text-slate-400">Multi-stage paint correction, full body + wheels ceramic coating, and complete interior protection.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instant SMS / Quote Request Form -->
+  <section id="quote" class="relative z-10 py-20 px-5">
+    <div class="max-w-3xl mx-auto glass-card rounded-3xl p-8 sm:p-12 text-center reveal">
+      <p class="text-xs uppercase tracking-[0.28em] text-cyan-400 font-semibold mb-2">Fast Estimate</p>
+      <h2 class="heading text-3xl sm:text-5xl font-extrabold mb-4">Request a Free Quote</h2>
+      <p class="text-slate-400 text-sm sm:text-base mb-8">Select your vehicle and service—send a direct SMS quote request to our Dallas team in one tap.</p>
+
+      <form onsubmit="sendQuoteSMS(event)" class="grid sm:grid-cols-2 gap-4 text-left">
+        <input id="clientName" type="text" required placeholder="Your Name"
+               class="w-full px-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-800 text-sm focus:outline-none focus:border-cyan-400" />
+        <input id="vehicleModel" type="text" required placeholder="Vehicle (e.g. 2024 BMW X5)"
+               class="w-full px-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-800 text-sm focus:outline-none focus:border-cyan-400" />
+        <select id="serviceSelect"
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-800 text-sm focus:outline-none focus:border-cyan-400">
+          <option value="Full Interior & Exterior Detail">Full Interior & Exterior Detail ($249+)</option>
+          <option value="1-Step Paint Enhancement">1-Step Paint Enhancement ($499+)</option>
+          <option value="5-Year Ceramic Coating">5-Year Ceramic Coating ($999+)</option>
+          <option value="Showroom Concours Package">Showroom Concours Package ($1,499+)</option>
+        </select>
+        <button type="submit"
+                class="cyan-gradient text-slate-950 font-bold py-3.5 px-6 rounded-xl text-sm hover:opacity-95 transition">
+          Send Quote via Text (SMS) →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="relative z-10 py-12 px-5 border-t border-cyan-500/15 bg-[#06080d]/90 text-center text-sm text-slate-400">
+    <p class="heading text-xl font-extrabold cyan-text mb-2">FLAWLESS DETAIL</p>
+    <p>Dallas, Texas • Mon–Sat: 8:00 AM – 6:00 PM</p>
+    <p class="mt-1">Direct Line: <a href="tel:+12142805920" class="text-cyan-300 hover:underline">+1 (214) 280-5920</a></p>
+    <p class="text-xs text-slate-600 mt-6">© 2026 Flawless Detail Dallas. Interactive 3D Website Concept Preview.</p>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 5;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Aerodynamic 3D Wireframe Ring
+    const geometry = new THREE.TorusKnotGeometry(1.4, 0.34, 120, 16);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0x22d3ee,
+      metalness: 0.85,
+      roughness: 0.2,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.2
+    });
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(1.4, 0.2, 0);
+    scene.add(mesh);
+
+    const particlesCount = 200;
+    const posArray = new Float32Array(particlesCount * 3);
+    for (let i = 0; i < particlesCount * 3; i++) {
+      posArray[i] = (Math.random() - 0.5) * 12;
+    }
+    const particlesGeo = new THREE.BufferGeometry();
+    particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particlesMat = new THREE.PointsMaterial({
+      size: 0.03,
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.7
+    });
+    const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particlesMesh);
+
+    const light1 = new THREE.PointLight(0x22d3ee, 2.2);
+    light1.position.set(4, 4, 4);
+    const light2 = new THREE.PointLight(0x3b82f6, 1.5);
+    light2.position.set(-4, -3, 2);
+    scene.add(light1, light2);
+
+    let targetX = 0, targetY = 0;
+    window.addEventListener('pointermove', (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 1.4;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      mesh.rotation.x += 0.004;
+      mesh.rotation.y += 0.006;
+      mesh.rotation.y += (targetX - mesh.rotation.y) * 0.03;
+      mesh.rotation.x += (targetY - mesh.rotation.x) * 0.03;
+      particlesMesh.rotation.y -= 0.0015;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)';
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function sendQuoteSMS(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const car = document.getElementById('vehicleModel').value;
+      const service = document.getElementById('serviceSelect').value;
+      const msg = `Hi Flawless Detail! My name is ${name}. I'd like a quote for ${service} on my ${car}.`;
+      window.location.href = `sms:+12142805920?&body=${encodeURIComponent(msg)}`;
+    }
+  </script>
+</body>
+</html>
