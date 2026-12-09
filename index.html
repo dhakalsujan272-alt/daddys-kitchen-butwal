@@ -1,347 +1,385 @@
-   <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daddy's Kitchen Amarpath | Fine Dining, Delivery & Lounge in Butwal</title>
+  <title>Daddy's Kitchen Amarpath — Dining, Lounge & Direct Delivery | Butwal</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-dark: #13100e;
+      --bg-card: #1b1714;
+      --cream: #f5efe6;
+      --muted: #a89f94;
+      --accent: #d97736;
+      --gold: #e5b869;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #090807;
-      color: #faf7f2;
+      background-color: var(--bg-dark);
+      color: var(--cream);
       overflow-x: hidden;
     }
-    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
-    .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
-    .gold-text {
-      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    h1, h2, h3, .display-font {
+      font-family: 'Fraunces', serif;
+      letter-spacing: -0.02em;
     }
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+    .subtle-grain {
+      background-image: radial-gradient(rgba(229, 184, 105, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
     }
-    .glass-card {
-      background: rgba(20, 17, 14, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(245, 158, 11, 0.22);
-      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    .dish-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .glass-card:hover {
-      border-color: rgba(245, 158, 11, 0.58);
-      box-shadow: 0 18px 40px -15px rgba(245, 158, 11, 0.25);
+    .dish-card:hover img {
+      transform: scale(1.06);
+    }
+    .tab-active {
+      background-color: #e5b869;
+      color: #13100e;
+      border-color: #e5b869;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-400 selection:text-stone-950">
+<body class="antialiased selection:bg-[#e5b869] selection:text-[#13100e]">
 
-  <canvas id="bg-canvas"></canvas>
+  <!-- Top Announcement Strip -->
+  <div class="bg-[#1e1915] border-b border-white/10 text-center py-2 px-4 text-xs text-[#d6ccc0]">
+    <span>Amarpath, Butwal-06 • Open Daily 10:00 AM – 10:30 PM</span>
+    <span class="mx-2 text-[#e5b869]">•</span>
+    <span class="text-[#e5b869] font-medium">Direct Delivery Across Butwal (No App Markup)</span>
+  </div>
 
-  <!-- Sticky Header (Bagaicha-Style Direct Actions) -->
-  <header class="fixed top-0 w-full z-50 bg-[#090807]/85 backdrop-blur-lg border-b border-amber-500/20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-      <div>
-        <span class="serif text-2xl sm:text-3xl font-bold tracking-wide gold-text">DADDY'S KITCHEN</span>
-        <p class="text-[10px] tracking-[0.26em] text-stone-400 uppercase">Amarpath • Butwal</p>
-      </div>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-stone-300">
-        <a href="#menu" class="hover:text-amber-300 transition">Order Menu</a>
-        <a href="#reserve" class="hover:text-amber-300 transition">Reserve Table</a>
-        <a href="#catering" class="hover:text-amber-300 transition">Catering & Events</a>
+  <!-- Minimalist Editorial Navbar -->
+  <header class="sticky top-0 z-40 bg-[#13100e]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="flex flex-col">
+        <span class="display-font text-2xl sm:text-[26px] font-bold text-[#f5efe6] leading-none">Daddy’s Kitchen</span>
+        <span class="text-[10px] uppercase tracking-[0.28em] text-[#e5b869] mt-1">Amarpath • Butwal</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-[#cfc6ba]">
+        <a href="#story" class="hover:text-[#e5b869] transition">Our Kitchen</a>
+        <a href="#menu" class="hover:text-[#e5b869] transition">Menu & Delivery</a>
+        <a href="#reserve" class="hover:text-[#e5b869] transition">Table Booking</a>
+        <a href="#visit" class="hover:text-[#e5b869] transition">Visit Us</a>
       </nav>
-      <div class="flex items-center gap-2.5">
+
+      <div class="flex items-center gap-3">
         <button onclick="toggleCart()"
-                class="relative px-3.5 py-2 rounded-full border border-amber-400/40 bg-stone-900/90 text-amber-300 text-xs sm:text-sm font-semibold hover:bg-amber-500/10 transition">
-          Order Bag (<span id="cart-count">0</span>)
+                class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1f1a16] border border-[#e5b869]/40 text-xs sm:text-sm font-semibold text-[#f5efe6] hover:border-[#e5b869] transition">
+          <span>Order Bag</span>
+          <span id="cart-count" class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#13100e] text-xs font-bold">0</span>
         </button>
         <a href="#reserve"
-           class="gold-gradient text-stone-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg shadow-amber-500/20 hover:scale-105 transition">
-          Reserve
+           class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-[#d97736] hover:bg-[#c56729] text-white text-xs sm:text-sm font-semibold transition">
+          Reserve Table
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative z-10 min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
-          <span>★ 436+ Google Reviews</span>
+  <!-- Full-Bleed Hospitality Hero -->
+  <section class="relative min-h-[88vh] flex items-center">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1800&q=85"
+           alt="Daddy's Kitchen Amarpath Warm Dining Ambience"
+           class="w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#13100e] via-[#13100e]/85 to-[#13100e]/35"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 py-20 w-full">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#e5b869] font-semibold mb-4">
+          <span>★ 436+ Verified Google Reviews</span>
           <span>•</span>
-          <span>Zero-Commission Direct Butwal Delivery</span>
-        </div>
-        <h1 class="serif text-5xl sm:text-6xl font-bold leading-[1.06] mb-5">
-          Signature Flavors, <span class="gold-text">Warm Hospitality</span> & Fast Delivery
-        </h1>
-        <p class="text-stone-300 text-base sm:text-lg leading-relaxed mb-7 max-w-xl">
-          Experience Butwal’s favorite culinary destination at Amarpath. Order fresh dishes straight to your doorstep via WhatsApp or reserve your family table in seconds.
+          <span>Heart of Amarpath</span>
         </p>
-        <div class="flex flex-wrap gap-3.5">
+        <h1 class="display-font text-5xl sm:text-7xl font-bold text-[#f5efe6] leading-[1.04] mb-6">
+          Good food, <span class="italic font-normal text-[#e5b869]">honest flavors</span> & warm evenings.
+        </h1>
+        <p class="text-[#d6ccc0] text-base sm:text-lg leading-relaxed mb-9 max-w-xl">
+          From charcoal-smoked sekwa and handcrafted jhol momos to hearty family platters—enjoy Butwal’s favorite dining experience at our table or delivered fresh to your door.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
           <a href="#menu"
-             class="gold-gradient text-stone-950 font-bold px-7 py-3.5 rounded-full text-sm sm:text-base shadow-xl shadow-amber-500/25 hover:scale-[1.02] transition">
-            Order Home Delivery
+             class="px-7 py-4 rounded-full bg-[#e5b869] hover:bg-[#d8a752] text-[#13100e] font-bold text-sm sm:text-base transition">
+            Explore Menu & Order
           </a>
           <a href="#reserve"
-             class="px-7 py-3.5 rounded-full border border-amber-400/35 bg-stone-950/60 text-stone-200 hover:border-amber-300 text-sm sm:text-base transition">
-            Book a Table
+             class="px-7 py-4 rounded-full border border-white/25 bg-[#13100e]/60 backdrop-blur-sm hover:border-[#e5b869] text-[#f5efe6] font-medium text-sm sm:text-base transition">
+            Book a Family Table
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Showcase Card -->
-      <div class="glass-card rounded-3xl p-3.5 shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80"
-             alt="Daddy's Kitchen Amarpath Dining & Dishes"
-             class="w-full h-[360px] sm:h-[410px] object-cover rounded-2xl" />
-        <div class="p-4 flex items-center justify-between">
+  <!-- Editorial Story & Highlights Strip -->
+  <section id="story" class="py-20 px-5 border-b border-white/10 subtle-grain">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6 grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+             alt="Grilled Platters at Daddy's Kitchen"
+             class="rounded-2xl h-64 sm:h-80 w-full object-cover mt-6" />
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+             alt="Cozy Lounge Seating Butwal"
+             class="rounded-2xl h-64 sm:h-80 w-full object-cover" />
+      </div>
+
+      <div class="md:col-span-6 md:pl-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#e5b869] font-semibold mb-3">Why Butwal Loves Us</p>
+        <h2 class="display-font text-3xl sm:text-5xl font-bold mb-5 leading-tight">
+          Crafted fresh every day in Amarpath.
+        </h2>
+        <p class="text-[#b8afa4] text-sm sm:text-base leading-relaxed mb-6">
+          Whether you are stepping in for a relaxed lunch, celebrating a birthday with friends, or ordering dinner home in Kalikanagar or Milanchowk, every dish leaves our kitchen hot, fresh, and generously portioned.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
           <div>
-            <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Amarpath, Butwal-06</p>
-            <p class="text-sm text-stone-300 mt-1">Dine-In • Takeaway • Direct Home Delivery</p>
+            <p class="display-font text-2xl sm:text-3xl font-bold text-[#e5b869]">436+</p>
+            <p class="text-xs text-[#a89f94] mt-1">Google Reviews</p>
           </div>
-          <a href="tel:+9779828919180" class="text-xs font-semibold text-amber-300 underline">982-8919180</a>
+          <div>
+            <p class="display-font text-2xl sm:text-3xl font-bold text-[#e5b869]">30 Min</p>
+            <p class="text-xs text-[#a89f94] mt-1">Avg. Local Delivery</p>
+          </div>
+          <div>
+            <p class="display-font text-2xl sm:text-3xl font-bold text-[#e5b869]">0% Fee</p>
+            <p class="text-xs text-[#a89f94] mt-1">Direct Kitchen Price</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Digital Menu + Direct WhatsApp Cart -->
-  <section id="menu" class="relative z-10 py-20 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-12">
-        <p class="text-xs uppercase tracking-[0.28em] text-amber-400 font-semibold mb-2">Direct Kitchen Menu</p>
-        <h2 class="serif text-4xl sm:text-5xl font-bold">Order Fresh Without App Fees</h2>
-        <p class="text-stone-400 text-sm mt-2">Tap "+ Add" to build your order and send directly to Daddy's Kitchen WhatsApp.</p>
+  <!-- Interactive Menu with Real Food Photos & Category Filter -->
+  <section id="menu" class="py-24 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-[#e5b869] font-semibold mb-2">Direct Kitchen Menu</p>
+          <h2 class="display-font text-4xl sm:text-5xl font-bold">Order Fresh to Your Door</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="category-tabs">
+          <button onclick="filterMenu('all', this)" class="tab-active px-4 py-2 rounded-full border border-white/15 text-xs font-semibold transition">All Dishes</button>
+          <button onclick="filterMenu('signatures', this)" class="px-4 py-2 rounded-full border border-white/15 text-xs font-semibold text-[#cfc6ba] hover:border-[#e5b869] transition">Signatures & Sekwa</button>
+          <button onclick="filterMenu('momos', this)" class="px-4 py-2 rounded-full border border-white/15 text-xs font-semibold text-[#cfc6ba] hover:border-[#e5b869] transition">Momos & Burgers</button>
+          <button onclick="filterMenu('mains', this)" class="px-4 py-2 rounded-full border border-white/15 text-xs font-semibold text-[#cfc6ba] hover:border-[#e5b869] transition">Mains & Platters</button>
+        </div>
       </div>
 
-      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </div>
   </section>
 
-  <!-- Table Reservation & Event Catering -->
-  <section id="reserve" class="relative z-10 py-20 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
-      <!-- Table Booking -->
-      <div class="glass-card rounded-3xl p-7 sm:p-9">
-        <p class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-1">Dine-In</p>
-        <h3 class="serif text-3xl sm:text-4xl font-bold mb-3">Reserve Your Table</h3>
-        <p class="text-stone-400 text-sm mb-6">Instant WhatsApp table confirmation for family dinners, dates, and group hangouts.</p>
-        <form onsubmit="sendTableBooking(event)" class="space-y-3.5">
-          <input id="resName" type="text" required placeholder="Your Full Name"
-                 class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
-          <div class="grid grid-cols-2 gap-3">
-            <input id="resGuests" type="number" min="1" max="30" required placeholder="Guests (e.g. 4)"
-                   class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
-            <input id="resTime" type="time" required
-                   class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
+  <!-- Customer Reviews Strip -->
+  <section class="py-16 px-5 bg-[#181411] border-y border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-center text-xs uppercase tracking-[0.25em] text-[#e5b869] font-semibold mb-8">What Diners Say on Google</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#13100e] border border-white/10">
+          <p class="text-[#e5b869] text-sm mb-3">★★★★★</p>
+          <p class="text-sm text-[#d6ccc0] leading-relaxed mb-4">“Best place around Amarpath for family dinner and snacks. Their platter and jhol momo never disappoint, and service is super friendly.”</p>
+          <p class="text-xs font-semibold text-[#a89f94]">— Local Guide • Butwal</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#13100e] border border-white/10">
+          <p class="text-[#e5b869] text-sm mb-3">★★★★★</p>
+          <p class="text-sm text-[#d6ccc0] leading-relaxed mb-4">“Great ambience for evening hangouts! Clean seating, generous portion sizes, and quick delivery whenever we order from home.”</p>
+          <p class="text-xs font-semibold text-[#a89f94]">— Verified Diner • Kalikanagar</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#13100e] border border-white/10">
+          <p class="text-[#e5b869] text-sm mb-3">★★★★★</p>
+          <p class="text-sm text-[#d6ccc0] leading-relaxed mb-4">“Loved the crispy chicken burger and smoky sekwa. Definitely one of the most consistent kitchens in Butwal right now.”</p>
+          <p class="text-xs font-semibold text-[#a89f94]">— Regular Guest • Tilottama</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Reservation & Catering Split -->
+  <section id="reserve" class="py-24 px-5">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Reservation Form -->
+      <div class="lg:col-span-7 bg-[#1b1714] border border-white/10 rounded-3xl p-8 sm:p-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#e5b869] font-semibold mb-2">Instant Confirmation</p>
+        <h2 class="display-font text-3xl sm:text-4xl font-bold mb-3">Reserve a Table</h2>
+        <p class="text-sm text-[#a89f94] mb-7">Planning dinner with family or friends? Send your table request directly to our reception on WhatsApp.</p>
+
+        <form onsubmit="sendTableBooking(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-[#a89f94] mb-1.5">Your Name</label>
+              <input id="resName" type="text" required placeholder="e.g. Rohan Sharma"
+                     class="w-full px-4 py-3 rounded-xl bg-[#13100e] border border-white/15 text-sm focus:outline-none focus:border-[#e5b869]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[#a89f94] mb-1.5">Number of Guests</label>
+              <select id="resGuests" class="w-full px-4 py-3 rounded-xl bg-[#13100e] border border-white/15 text-sm focus:outline-none focus:border-[#e5b869]">
+                <option value="2 People">2 People (Couple Table)</option>
+                <option value="4 People" selected>4 People (Family Table)</option>
+                <option value="6-8 People">6–8 People (Group)</option>
+                <option value="10+ People">10+ People (Party / Celebration)</option>
+              </select>
+            </div>
           </div>
-          <input id="resNote" type="text" placeholder="Special request (Birthday, Rooftop, etc.)"
-                 class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-[#a89f94] mb-1.5">Preferred Time</label>
+              <input id="resTime" type="time" required
+                     class="w-full px-4 py-3 rounded-xl bg-[#13100e] border border-white/15 text-sm focus:outline-none focus:border-[#e5b869]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[#a89f94] mb-1.5">Occasion / Note</label>
+              <input id="resNote" type="text" placeholder="Birthday, quiet corner, etc."
+                     class="w-full px-4 py-3 rounded-xl bg-[#13100e] border border-white/15 text-sm focus:outline-none focus:border-[#e5b869]" />
+            </div>
+          </div>
+
           <button type="submit"
-                  class="w-full gold-gradient text-stone-950 font-bold py-3.5 rounded-xl text-sm hover:opacity-95 transition">
-            Confirm Table via WhatsApp →
+                  class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#e5b869] hover:bg-[#d8a752] text-[#13100e] font-bold text-sm transition">
+            Confirm via WhatsApp →
           </button>
         </form>
       </div>
 
-      <!-- Catering & Private Events -->
-      <div id="catering" class="glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
-        <div>
-          <p class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-1">Celebrations</p>
-          <h3 class="serif text-3xl sm:text-4xl font-bold mb-3">Catering & Party Hall</h3>
-          <p class="text-stone-400 text-sm leading-relaxed mb-5">
-            Hosting a birthday celebration, corporate lunch, or family gathering in Butwal? Our kitchen provides customized bulk menus and outdoor catering across Butwal & Tilottama.
-          </p>
-          <ul class="space-y-2.5 text-sm text-stone-300 mb-6">
-            <li>• Customized Veg & Non-Veg Buffet Packages</li>
-            <li>• Birthday & Anniversary Table Decoration</li>
-            <li>• Fast Bulk Delivery in Amarpath & Kalikanagar</li>
-          </ul>
+      <!-- Catering & Events Card -->
+      <div class="lg:col-span-5 bg-[#1b1714] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80"
+             alt="Private Celebrations & Catering Butwal"
+             class="h-52 w-full object-cover" />
+        <div class="p-8 flex-1 flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-[#d97736] font-semibold mb-2">Events & Bulk Orders</p>
+            <h3 class="display-font text-3xl font-bold mb-3">Birthdays & Outdoor Catering</h3>
+            <p class="text-sm text-[#a89f94] leading-relaxed mb-6">
+              From intimate birthday setups in Amarpath to custom buffet catering across Butwal & Tilottama, our team handles everything seamlessly.
+            </p>
+          </div>
+          <a href="https://wa.me/9779828919180?text=Namaste%20Daddy's%20Kitchen!%20I%20want%20to%20inquire%20about%20Birthday%20%2F%20Catering%20packages%20in%20Butwal."
+             target="_blank"
+             class="block text-center py-3.5 px-6 rounded-full border border-[#e5b869]/50 text-[#e5b869] hover:bg-[#e5b869] hover:text-[#13100e] font-semibold text-sm transition">
+            Ask About Event Packages
+          </a>
         </div>
-        <a href="https://wa.me/9779828919180?text=Namaste%20Daddy's%20Kitchen!%20I%20would%20like%20to%20inquire%20about%20Event%20%2F%20Catering%20packages%20in%20Butwal."
-           target="_blank"
-           class="block text-center border border-amber-400/50 text-amber-300 font-bold py-3.5 rounded-xl text-sm hover:bg-amber-500/10 transition">
-          Inquire Catering on WhatsApp →
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- Slide-Over Order Bag Drawer -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-md bg-[#12100d] border-l border-amber-500/25 h-full p-6 flex flex-col justify-between">
+  <!-- Visit Us / Location Footer -->
+  <footer id="visit" class="bg-[#0e0c0a] border-t border-white/10 py-14 px-5">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-8 text-sm">
       <div>
-        <div class="flex items-center justify-between pb-4 border-b border-stone-800">
-          <h3 class="serif text-3xl font-bold gold-text">Your Delivery Order</h3>
-          <button onclick="toggleCart()" class="text-stone-400 hover:text-white text-sm">Close ✕</button>
+        <p class="display-font text-2xl font-bold text-[#f5efe6] mb-2">Daddy’s Kitchen</p>
+        <p class="text-[#a89f94] leading-relaxed">Warm hospitality, handcrafted platters, and fast home delivery in the heart of Butwal.</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-widest text-[#e5b869] font-semibold mb-2">Location & Hours</p>
+        <p class="text-[#d6ccc0]">Amarpath, Butwal-06, Rupandehi</p>
+        <p class="text-[#a89f94] mt-1">Daily: 10:00 AM – 10:30 PM</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-widest text-[#e5b869] font-semibold mb-2">Direct Kitchen Line</p>
+        <p class="text-[#d6ccc0]">WhatsApp & Call: <a href="tel:+9779828919180" class="text-[#e5b869] underline">+977 982-8919180</a></p>
+        <p class="text-xs text-[#6f685f] mt-4">© 2026 Daddy's Kitchen Amarpath. Website Concept Preview.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Order Bag Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-[#181411] border-l border-white/15 h-full p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <h3 class="display-font text-2xl font-bold text-[#f5efe6]">Your Delivery Bag</h3>
+            <p class="text-xs text-[#a89f94]">Direct kitchen price • Zero app commission</p>
+          </div>
+          <button onclick="toggleCart()" class="px-3 py-1 rounded-full bg-white/10 text-xs hover:bg-white/20">Close ✕</button>
         </div>
-        <div id="cart-items" class="mt-4 space-y-3 max-h-[45vh] overflow-y-auto text-sm"></div>
+        <div id="cart-items" class="mt-4 space-y-3 max-h-[46vh] overflow-y-auto text-sm"></div>
       </div>
 
-      <div class="pt-4 border-t border-stone-800 space-y-3">
+      <div class="pt-4 border-t border-white/10 space-y-3">
         <div class="flex justify-between text-base font-bold">
-          <span>Estimated Total</span>
-          <span id="cart-total" class="text-amber-300">NPR 0</span>
+          <span>Total Amount</span>
+          <span id="cart-total" class="text-[#e5b869]">NPR 0</span>
         </div>
-        <input id="deliveryAddress" type="text" placeholder="Delivery Address in Butwal (e.g. Kalikanagar, Milanchowk)"
-               class="w-full px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
+        <input id="deliveryAddress" type="text" placeholder="Your Butwal Address (e.g. Kalikanagar, Milanchowk)"
+               class="w-full px-4 py-3 rounded-xl bg-[#13100e] border border-white/15 text-sm focus:outline-none focus:border-[#e5b869]" />
         <button onclick="checkoutWhatsApp()"
-                class="w-full gold-gradient text-stone-950 font-bold py-3.5 rounded-xl text-sm">
-          Place Order on WhatsApp →
+                class="w-full py-3.5 rounded-full bg-[#e5b869] hover:bg-[#d8a752] text-[#13100e] font-bold text-sm transition">
+          Send Order to WhatsApp →
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="relative z-10 py-10 px-4 border-t border-amber-500/15 bg-[#090807]/90 text-center text-sm text-stone-400">
-    <p class="serif text-2xl font-bold gold-text mb-1">DADDY'S KITCHEN AMARPATH</p>
-    <p>Amarpath, Butwal, Lumbini Province • Direct WhatsApp: +977 982-8919180</p>
-    <p class="text-xs text-stone-600 mt-4">© 2026 Daddy's Kitchen Butwal. Interactive Website Concept Preview.</p>
-  </footer>
+  <!-- Floating Mobile Order Bar -->
+  <div id="mobile-bar" class="fixed bottom-4 left-4 right-4 z-30 hidden sm:hidden">
+    <button onclick="toggleCart()"
+            class="w-full py-3.5 px-5 rounded-full bg-[#e5b869] text-[#13100e] font-bold text-sm shadow-2xl flex items-center justify-between">
+      <span>View Order Bag (<span id="mobile-count">0</span> items)</span>
+      <span id="mobile-total">NPR 0 →</span>
+    </button>
+  </div>
 
   <script>
-    // Sample Menu Items
     const menuItems = [
-      { id: 1, name: "Daddy's Special Platter", desc: "Tandoori chicken, sekwa, crispy wings & mint chutney", price: 850, tag: "Bestseller" },
-      { id: 2, name: "Steam / Jhol Chicken Momo", desc: "Handcrafted juicy momos served with spicy sesame jhol", price: 240, tag: "Popular" },
-      { id: 3, name: "Crispy Chicken Burger & Fries", desc: "Double crunchy fillet, house sauce & golden fries", price: 390, tag: "Delivery Favorite" },
-      { id: 4, name: "Smoky Pork / Mutton Sekwa", desc: "Charcoal-grilled Nepali spices with beaten rice & salad", price: 460, tag: "Chef Special" },
-      { id: 5, name: "Paneer Tikka & Butter Naan Combo", desc: "Char-grilled cottage cheese in rich gravy + 2 butter naans", price: 420, tag: "Veg Special" },
-      { id: 6, name: "Chicken Fried Rice & Chilli Combo", desc: "Wok-tossed aromatic rice paired with spicy chicken chilli", price: 360, tag: "Combo" }
-    ];
-
-    let cart = {};
-
-    const menuGrid = document.getElementById('menu-grid');
-    menuItems.forEach(item => {
-      menuGrid.innerHTML += `
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-start gap-2 mb-2">
-              <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold">${item.tag}</span>
-              <span class="font-bold text-amber-300 text-sm">NPR ${item.price}</span>
-            </div>
-            <h3 class="serif text-2xl font-bold text-stone-100 mt-1">${item.name}</h3>
-            <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">${item.desc}</p>
-          </div>
-          <button onclick="addToCart(${item.id})"
-                  class="mt-5 w-full py-2.5 rounded-xl border border-amber-400/40 text-amber-300 text-xs font-bold hover:bg-amber-400 hover:text-stone-950 transition">
-            + Add to Order Bag
-          </button>
-        </div>
-      `;
-    });
-
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      updateCartUI();
-    }
-
-    function changeQty(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const container = document.getElementById('cart-items');
-      let count = 0, total = 0;
-      container.innerHTML = '';
-
-      Object.keys(cart).forEach(id => {
-        const item = menuItems.find(m => m.id == id);
-        const qty = cart[id];
-        count += qty;
-        total += item.price * qty;
-        container.innerHTML += `
-          <div class="flex items-center justify-between bg-stone-900/80 p-3 rounded-xl border border-stone-800">
-            <div>
-              <p class="font-semibold text-stone-100">${item.name}</p>
-              <p class="text-xs text-amber-300">NPR ${item.price * qty}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="changeQty(${id}, -1)" class="w-6 h-6 rounded bg-stone-800 text-xs">-</button>
-              <span class="text-xs font-bold">${qty}</span>
-              <button onclick="changeQty(${id}, 1)" class="w-6 h-6 rounded bg-stone-800 text-xs">+</button>
-            </div>
-          </div>
-        `;
-      });
-
-      if (count === 0) {
-        container.innerHTML = `<p class="text-stone-500 text-center py-8">Your bag is empty. Add items from the menu!</p>`;
-      }
-      document.getElementById('cart-count').innerText = count;
-      document.getElementById('cart-total').innerText = `NPR ${total}`;
-    }
-    updateCartUI();
-
-    function toggleCart() {
-      document.getElementById('cart-drawer').classList.toggle('hidden');
-    }
-
-    function checkoutWhatsApp() {
-      const ids = Object.keys(cart);
-      if (ids.length === 0) return alert('Please add at least one dish to your order bag.');
-      const addr = document.getElementById('deliveryAddress').value || 'Butwal';
-      let lines = ["Namaste Daddy's Kitchen Amarpath! 🍽️ I'd like to place a delivery order:"];
-      let total = 0;
-      ids.forEach(id => {
-        const item = menuItems.find(m => m.id == id);
-        const qty = cart[id];
-        total += item.price * qty;
-        lines.push(`• ${item.name} x${qty} = NPR ${item.price * qty}`);
-      });
-      lines.push(`\nTotal: NPR ${total}`);
-      lines.push(`Delivery Address: ${addr}`);
-      window.open(`https://wa.me/9779828919180?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
-    }
-
-    function sendTableBooking(e) {
-      e.preventDefault();
-      const name = document.getElementById('resName').value;
-      const guests = document.getElementById('resGuests').value;
-      const time = document.getElementById('resTime').value;
-      const note = document.getElementById('resNote').value || 'Standard Table';
-      const msg = `Namaste Daddy's Kitchen! 🥂 Table Reservation Request:\n• Name: ${name}\n• Guests: ${guests}\n• Time: ${time}\n• Note: ${note}`;
-      window.open(`https://wa.me/9779828919180?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    // Subtle 3D Ambient Particles
-    const canvas = document.getElementById('bg-canvas');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 5;
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-    const geo = new THREE.TorusKnotGeometry(1.35, 0.32, 110, 16);
-    const mat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.16 });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(1.5, 0.2, 0);
-    scene.add(mesh);
-
-    const light = new THREE.PointLight(0xfbbf24, 2);
-    light.position.set(4, 4, 4);
-    scene.add(light);
-
-    function animate() {
-      requestAnimationFrame(animate);
-      mesh.rotation.x += 0.003;
-      mesh.rotation.y += 0.005;
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
-</body>
-</html>
+      {
+        id: 1,
+        cat: "signatures",
+        name: "Daddy’s Special Grill Platter",
+        desc: "Tandoori chicken, smoky sekwa, crispy wings, fries & house mint chutney.",
+        price: 850,
+        badge: "Most Ordered",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        cat: "momos",
+        name: "Jhol & Steam Chicken Momo",
+        desc: "Handcrafted juicy chicken momos served with roasted sesame-tomato jhol.",
+        price: 240,
+        badge: "Butwal Favorite",
+        img: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        cat: "momos",
+        name: "Double Crunchy Chicken Burger",
+        desc: "Crispy spiced chicken fillet, melted cheese, coleslaw & seasoned fries.",
+        price: 390,
+        badge: "Fast Delivery",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        cat: "signatures",
+        name: "Charcoal Mutton / Pork Sekwa",
+        desc: "Marinated in Nepali herbs, charcoal-roasted & served with chiura and salad.",
+        price: 460,
+        badge: "Chef’s Pick",
+        img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        cat: "mains",
+        name: "Paneer Tikka Masala & Naan",
+        desc: "Smoky cottage cheese in rich spiced gravy paired with 2 butter naans.",
+        price: 420,
+        badge: "Veg Special",
+        img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        cat: "mains",
+        name: "Wok Fried Rice & Chicken Chilli",
+        desc: "Aromatic mixed fried rice paired with spicy pan-tossed chicken chilli.",
+        price: 360,
+        badge: "Value Combo",
+        img: "https://images.unsplash.com/photo-1603133872878-684f208f
