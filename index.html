@@ -1,309 +1,347 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flawless Detail | Dallas Luxury Auto Detailing & Ceramic Coating</title>
+  <title>Daddy's Kitchen Amarpath | Fine Dining, Delivery & Lounge in Butwal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #06080d;
-      color: #f8fafc;
+      background-color: #090807;
+      color: #faf7f2;
       overflow-x: hidden;
     }
-    h1, h2, h3, .heading { font-family: 'Outfit', sans-serif; }
-    .cyan-gradient { background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); }
-    .cyan-text {
-      background: linear-gradient(135deg, #22d3ee 0%, #60a5fa 60%, #e0f2fe 100%);
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+    .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+    .gold-text {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     #bg-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       z-index: 0;
       pointer-events: none;
     }
     .glass-card {
-      background: rgba(12, 17, 28, 0.76);
+      background: rgba(20, 17, 14, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(34, 211, 238, 0.22);
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .glass-card:hover {
-      border-color: rgba(34, 211, 238, 0.6);
-      box-shadow: 0 20px 45px -15px rgba(6, 182, 212, 0.28);
+      border-color: rgba(245, 158, 11, 0.58);
+      box-shadow: 0 18px 40px -15px rgba(245, 158, 11, 0.25);
     }
-    .card-inner { transform: translateZ(20px); }
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.active { opacity: 1; transform: translateY(0); }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+<body class="antialiased selection:bg-amber-400 selection:text-stone-950">
 
   <canvas id="bg-canvas"></canvas>
 
-  <!-- Navbar -->
-  <header class="fixed top-0 w-full z-50 bg-[#06080d]/85 backdrop-blur-lg border-b border-cyan-500/20">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+  <!-- Sticky Header (Bagaicha-Style Direct Actions) -->
+  <header class="fixed top-0 w-full z-50 bg-[#090807]/85 backdrop-blur-lg border-b border-amber-500/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
       <div>
-        <span class="heading text-xl sm:text-2xl font-extrabold tracking-tight cyan-text">FLAWLESS DETAIL</span>
-        <p class="text-[10px] tracking-[0.25em] text-slate-400 uppercase">Dallas • Texas</p>
+        <span class="serif text-2xl sm:text-3xl font-bold tracking-wide gold-text">DADDY'S KITCHEN</span>
+        <p class="text-[10px] tracking-[0.26em] text-stone-400 uppercase">Amarpath • Butwal</p>
       </div>
-      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
-        <a href="#packages" class="hover:text-cyan-300 transition">Packages</a>
-        <a href="#quote" class="hover:text-cyan-300 transition">Instant Quote</a>
-        <a href="#contact" class="hover:text-cyan-300 transition">Contact</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-stone-300">
+        <a href="#menu" class="hover:text-amber-300 transition">Order Menu</a>
+        <a href="#reserve" class="hover:text-amber-300 transition">Reserve Table</a>
+        <a href="#catering" class="hover:text-amber-300 transition">Catering & Events</a>
       </nav>
-      <a href="tel:+12142805920"
-         class="cyan-gradient text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg shadow-cyan-500/25 hover:scale-105 transition">
-        Call (214) 280-5920
-      </a>
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleCart()"
+                class="relative px-3.5 py-2 rounded-full border border-amber-400/40 bg-stone-900/90 text-amber-300 text-xs sm:text-sm font-semibold hover:bg-amber-500/10 transition">
+          Order Bag (<span id="cart-count">0</span>)
+        </button>
+        <a href="#reserve"
+           class="gold-gradient text-stone-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg shadow-amber-500/20 hover:scale-105 transition">
+          Reserve
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative z-10 min-h-screen flex items-center pt-32 pb-16 px-5">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-      <div class="reveal active">
-        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-medium mb-6">
-          <span>★ 265+ 5-Star Google Reviews</span>
+  <section class="relative z-10 min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
+          <span>★ 436+ Google Reviews</span>
           <span>•</span>
-          <span>Dallas, TX Mobile & Studio Detailing</span>
+          <span>Zero-Commission Direct Butwal Delivery</span>
         </div>
-        <h1 class="heading text-4xl sm:text-6xl font-extrabold leading-[1.08] mb-6">
-          Showroom Gloss & <span class="cyan-text">Ceramic Protection</span> in Dallas
+        <h1 class="serif text-5xl sm:text-6xl font-bold leading-[1.06] mb-5">
+          Signature Flavors, <span class="gold-text">Warm Hospitality</span> & Fast Delivery
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-          From multi-stage paint correction and 5-year ceramic coatings to deep interior restoration—we bring mirror-finish perfection to your vehicle.
+        <p class="text-stone-300 text-base sm:text-lg leading-relaxed mb-7 max-w-xl">
+          Experience Butwal’s favorite culinary destination at Amarpath. Order fresh dishes straight to your doorstep via WhatsApp or reserve your family table in seconds.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#quote"
-             class="cyan-gradient text-slate-950 font-bold px-7 py-4 rounded-full text-sm sm:text-base shadow-xl shadow-cyan-500/25 hover:scale-[1.03] transition">
-            Get Instant Quote
+        <div class="flex flex-wrap gap-3.5">
+          <a href="#menu"
+             class="gold-gradient text-stone-950 font-bold px-7 py-3.5 rounded-full text-sm sm:text-base shadow-xl shadow-amber-500/25 hover:scale-[1.02] transition">
+            Order Home Delivery
           </a>
-          <a href="#packages"
-             class="px-7 py-4 rounded-full border border-cyan-400/30 bg-slate-950/60 backdrop-blur text-slate-200 hover:border-cyan-300 text-sm sm:text-base transition">
-            View Detailing Packages
+          <a href="#reserve"
+             class="px-7 py-3.5 rounded-full border border-amber-400/35 bg-stone-950/60 text-stone-200 hover:border-amber-300 text-sm sm:text-base transition">
+            Book a Table
           </a>
         </div>
       </div>
 
-      <!-- 3D Showcase Card -->
-      <div class="reveal active">
-        <div class="tilt-card glass-card rounded-3xl p-3.5 shadow-2xl">
-          <div class="card-inner">
-            <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=80"
-                 alt="Ceramic Coating Car Detailing Dallas"
-                 class="w-full h-[380px] sm:h-[420px] object-cover rounded-2xl" />
-            <div class="p-5 flex items-center justify-between">
-              <div>
-                <p class="text-xs uppercase tracking-widest text-cyan-300 font-semibold">Mon – Sat • 8 AM – 6 PM</p>
-                <p class="text-sm text-slate-300 mt-1">Certified Paint Correction & Ceramic Specialists</p>
-              </div>
-              <span class="heading text-xl font-extrabold cyan-text">DALLAS</span>
-            </div>
+      <!-- Showcase Card -->
+      <div class="glass-card rounded-3xl p-3.5 shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80"
+             alt="Daddy's Kitchen Amarpath Dining & Dishes"
+             class="w-full h-[360px] sm:h-[410px] object-cover rounded-2xl" />
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Amarpath, Butwal-06</p>
+            <p class="text-sm text-stone-300 mt-1">Dine-In • Takeaway • Direct Home Delivery</p>
           </div>
+          <a href="tel:+9779828919180" class="text-xs font-semibold text-amber-300 underline">982-8919180</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Detailing Packages -->
-  <section id="packages" class="relative z-10 py-24 px-5">
+  <!-- Interactive Digital Menu + Direct WhatsApp Cart -->
+  <section id="menu" class="relative z-10 py-20 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-14 reveal">
-        <p class="text-xs uppercase tracking-[0.28em] text-cyan-400 font-semibold mb-2">Detailing Menu</p>
-        <h2 class="heading text-3xl sm:text-5xl font-extrabold">Signature Protection Packages</h2>
+      <div class="text-center mb-12">
+        <p class="text-xs uppercase tracking-[0.28em] text-amber-400 font-semibold mb-2">Direct Kitchen Menu</p>
+        <h2 class="serif text-4xl sm:text-5xl font-bold">Order Fresh Without App Fees</h2>
+        <p class="text-stone-400 text-sm mt-2">Tap "+ Add" to build your order and send directly to Daddy's Kitchen WhatsApp.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
-          <div class="card-inner">
-            <div class="flex justify-between items-baseline mb-2">
-              <h3 class="heading text-2xl font-bold text-cyan-200">Full Interior & Exterior Detail</h3>
-              <span class="font-bold text-cyan-400">$249+</span>
-            </div>
-            <p class="text-sm text-slate-400">Foam hand wash, iron decontamination, clay bar treatment, steam interior sanitize, and leather conditioning.</p>
-          </div>
-        </div>
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
 
-        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
-          <div class="card-inner">
-            <div class="flex justify-between items-baseline mb-2">
-              <h3 class="heading text-2xl font-bold text-cyan-200">1-Step Paint Enhancement</h3>
-              <span class="font-bold text-cyan-400">$499+</span>
-            </div>
-            <p class="text-sm text-slate-400">Removes up to 70% of swirl marks and light scratches, restoring deep gloss with 12-month sealant.</p>
+  <!-- Table Reservation & Event Catering -->
+  <section id="reserve" class="relative z-10 py-20 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+      <!-- Table Booking -->
+      <div class="glass-card rounded-3xl p-7 sm:p-9">
+        <p class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-1">Dine-In</p>
+        <h3 class="serif text-3xl sm:text-4xl font-bold mb-3">Reserve Your Table</h3>
+        <p class="text-stone-400 text-sm mb-6">Instant WhatsApp table confirmation for family dinners, dates, and group hangouts.</p>
+        <form onsubmit="sendTableBooking(event)" class="space-y-3.5">
+          <input id="resName" type="text" required placeholder="Your Full Name"
+                 class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="resGuests" type="number" min="1" max="30" required placeholder="Guests (e.g. 4)"
+                   class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
+            <input id="resTime" type="time" required
+                   class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
           </div>
-        </div>
+          <input id="resNote" type="text" placeholder="Special request (Birthday, Rooftop, etc.)"
+                 class="w-full px-4 py-3 rounded-xl bg-stone-950/90 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
+          <button type="submit"
+                  class="w-full gold-gradient text-stone-950 font-bold py-3.5 rounded-xl text-sm hover:opacity-95 transition">
+            Confirm Table via WhatsApp →
+          </button>
+        </form>
+      </div>
 
-        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
-          <div class="card-inner">
-            <div class="flex justify-between items-baseline mb-2">
-              <h3 class="heading text-2xl font-bold text-cyan-200">5-Year Ceramic Coating</h3>
-              <span class="font-bold text-cyan-400">$999+</span>
-            </div>
-            <p class="text-sm text-slate-400">9H hydrophobic ceramic armor for extreme UV resistance, chemical protection, and effortless washing.</p>
-          </div>
+      <!-- Catering & Private Events -->
+      <div id="catering" class="glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-1">Celebrations</p>
+          <h3 class="serif text-3xl sm:text-4xl font-bold mb-3">Catering & Party Hall</h3>
+          <p class="text-stone-400 text-sm leading-relaxed mb-5">
+            Hosting a birthday celebration, corporate lunch, or family gathering in Butwal? Our kitchen provides customized bulk menus and outdoor catering across Butwal & Tilottama.
+          </p>
+          <ul class="space-y-2.5 text-sm text-stone-300 mb-6">
+            <li>• Customized Veg & Non-Veg Buffet Packages</li>
+            <li>• Birthday & Anniversary Table Decoration</li>
+            <li>• Fast Bulk Delivery in Amarpath & Kalikanagar</li>
+          </ul>
         </div>
-
-        <div class="tilt-card glass-card p-7 rounded-2xl reveal">
-          <div class="card-inner">
-            <div class="flex justify-between items-baseline mb-2">
-              <h3 class="heading text-2xl font-bold text-cyan-200">Showroom Concours Package</h3>
-              <span class="font-bold text-cyan-400">$1,499+</span>
-            </div>
-            <p class="text-sm text-slate-400">Multi-stage paint correction, full body + wheels ceramic coating, and complete interior protection.</p>
-          </div>
-        </div>
+        <a href="https://wa.me/9779828919180?text=Namaste%20Daddy's%20Kitchen!%20I%20would%20like%20to%20inquire%20about%20Event%20%2F%20Catering%20packages%20in%20Butwal."
+           target="_blank"
+           class="block text-center border border-amber-400/50 text-amber-300 font-bold py-3.5 rounded-xl text-sm hover:bg-amber-500/10 transition">
+          Inquire Catering on WhatsApp →
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Instant SMS / Quote Request Form -->
-  <section id="quote" class="relative z-10 py-20 px-5">
-    <div class="max-w-3xl mx-auto glass-card rounded-3xl p-8 sm:p-12 text-center reveal">
-      <p class="text-xs uppercase tracking-[0.28em] text-cyan-400 font-semibold mb-2">Fast Estimate</p>
-      <h2 class="heading text-3xl sm:text-5xl font-extrabold mb-4">Request a Free Quote</h2>
-      <p class="text-slate-400 text-sm sm:text-base mb-8">Select your vehicle and service—send a direct SMS quote request to our Dallas team in one tap.</p>
+  <!-- Slide-Over Order Bag Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-[#12100d] border-l border-amber-500/25 h-full p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-stone-800">
+          <h3 class="serif text-3xl font-bold gold-text">Your Delivery Order</h3>
+          <button onclick="toggleCart()" class="text-stone-400 hover:text-white text-sm">Close ✕</button>
+        </div>
+        <div id="cart-items" class="mt-4 space-y-3 max-h-[45vh] overflow-y-auto text-sm"></div>
+      </div>
 
-      <form onsubmit="sendQuoteSMS(event)" class="grid sm:grid-cols-2 gap-4 text-left">
-        <input id="clientName" type="text" required placeholder="Your Name"
-               class="w-full px-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-800 text-sm focus:outline-none focus:border-cyan-400" />
-        <input id="vehicleModel" type="text" required placeholder="Vehicle (e.g. 2024 BMW X5)"
-               class="w-full px-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-800 text-sm focus:outline-none focus:border-cyan-400" />
-        <select id="serviceSelect"
-                class="w-full px-4 py-3.5 rounded-xl bg-slate-950/85 border border-slate-800 text-sm focus:outline-none focus:border-cyan-400">
-          <option value="Full Interior & Exterior Detail">Full Interior & Exterior Detail ($249+)</option>
-          <option value="1-Step Paint Enhancement">1-Step Paint Enhancement ($499+)</option>
-          <option value="5-Year Ceramic Coating">5-Year Ceramic Coating ($999+)</option>
-          <option value="Showroom Concours Package">Showroom Concours Package ($1,499+)</option>
-        </select>
-        <button type="submit"
-                class="cyan-gradient text-slate-950 font-bold py-3.5 px-6 rounded-xl text-sm hover:opacity-95 transition">
-          Send Quote via Text (SMS) →
+      <div class="pt-4 border-t border-stone-800 space-y-3">
+        <div class="flex justify-between text-base font-bold">
+          <span>Estimated Total</span>
+          <span id="cart-total" class="text-amber-300">NPR 0</span>
+        </div>
+        <input id="deliveryAddress" type="text" placeholder="Delivery Address in Butwal (e.g. Kalikanagar, Milanchowk)"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-800 text-sm focus:outline-none focus:border-amber-400" />
+        <button onclick="checkoutWhatsApp()"
+                class="w-full gold-gradient text-stone-950 font-bold py-3.5 rounded-xl text-sm">
+          Place Order on WhatsApp →
         </button>
-      </form>
+      </div>
     </div>
-  </section>
+  </div>
 
   <!-- Footer -->
-  <footer id="contact" class="relative z-10 py-12 px-5 border-t border-cyan-500/15 bg-[#06080d]/90 text-center text-sm text-slate-400">
-    <p class="heading text-xl font-extrabold cyan-text mb-2">FLAWLESS DETAIL</p>
-    <p>Dallas, Texas • Mon–Sat: 8:00 AM – 6:00 PM</p>
-    <p class="mt-1">Direct Line: <a href="tel:+12142805920" class="text-cyan-300 hover:underline">+1 (214) 280-5920</a></p>
-    <p class="text-xs text-slate-600 mt-6">© 2026 Flawless Detail Dallas. Interactive 3D Website Concept Preview.</p>
+  <footer class="relative z-10 py-10 px-4 border-t border-amber-500/15 bg-[#090807]/90 text-center text-sm text-stone-400">
+    <p class="serif text-2xl font-bold gold-text mb-1">DADDY'S KITCHEN AMARPATH</p>
+    <p>Amarpath, Butwal, Lumbini Province • Direct WhatsApp: +977 982-8919180</p>
+    <p class="text-xs text-stone-600 mt-4">© 2026 Daddy's Kitchen Butwal. Interactive Website Concept Preview.</p>
   </footer>
 
   <script>
+    // Sample Menu Items
+    const menuItems = [
+      { id: 1, name: "Daddy's Special Platter", desc: "Tandoori chicken, sekwa, crispy wings & mint chutney", price: 850, tag: "Bestseller" },
+      { id: 2, name: "Steam / Jhol Chicken Momo", desc: "Handcrafted juicy momos served with spicy sesame jhol", price: 240, tag: "Popular" },
+      { id: 3, name: "Crispy Chicken Burger & Fries", desc: "Double crunchy fillet, house sauce & golden fries", price: 390, tag: "Delivery Favorite" },
+      { id: 4, name: "Smoky Pork / Mutton Sekwa", desc: "Charcoal-grilled Nepali spices with beaten rice & salad", price: 460, tag: "Chef Special" },
+      { id: 5, name: "Paneer Tikka & Butter Naan Combo", desc: "Char-grilled cottage cheese in rich gravy + 2 butter naans", price: 420, tag: "Veg Special" },
+      { id: 6, name: "Chicken Fried Rice & Chilli Combo", desc: "Wok-tossed aromatic rice paired with spicy chicken chilli", price: 360, tag: "Combo" }
+    ];
+
+    let cart = {};
+
+    const menuGrid = document.getElementById('menu-grid');
+    menuItems.forEach(item => {
+      menuGrid.innerHTML += `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold">${item.tag}</span>
+              <span class="font-bold text-amber-300 text-sm">NPR ${item.price}</span>
+            </div>
+            <h3 class="serif text-2xl font-bold text-stone-100 mt-1">${item.name}</h3>
+            <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">${item.desc}</p>
+          </div>
+          <button onclick="addToCart(${item.id})"
+                  class="mt-5 w-full py-2.5 rounded-xl border border-amber-400/40 text-amber-300 text-xs font-bold hover:bg-amber-400 hover:text-stone-950 transition">
+            + Add to Order Bag
+          </button>
+        </div>
+      `;
+    });
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-items');
+      let count = 0, total = 0;
+      container.innerHTML = '';
+
+      Object.keys(cart).forEach(id => {
+        const item = menuItems.find(m => m.id == id);
+        const qty = cart[id];
+        count += qty;
+        total += item.price * qty;
+        container.innerHTML += `
+          <div class="flex items-center justify-between bg-stone-900/80 p-3 rounded-xl border border-stone-800">
+            <div>
+              <p class="font-semibold text-stone-100">${item.name}</p>
+              <p class="text-xs text-amber-300">NPR ${item.price * qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty(${id}, -1)" class="w-6 h-6 rounded bg-stone-800 text-xs">-</button>
+              <span class="text-xs font-bold">${qty}</span>
+              <button onclick="changeQty(${id}, 1)" class="w-6 h-6 rounded bg-stone-800 text-xs">+</button>
+            </div>
+          </div>
+        `;
+      });
+
+      if (count === 0) {
+        container.innerHTML = `<p class="text-stone-500 text-center py-8">Your bag is empty. Add items from the menu!</p>`;
+      }
+      document.getElementById('cart-count').innerText = count;
+      document.getElementById('cart-total').innerText = `NPR ${total}`;
+    }
+    updateCartUI();
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+
+    function checkoutWhatsApp() {
+      const ids = Object.keys(cart);
+      if (ids.length === 0) return alert('Please add at least one dish to your order bag.');
+      const addr = document.getElementById('deliveryAddress').value || 'Butwal';
+      let lines = ["Namaste Daddy's Kitchen Amarpath! 🍽️ I'd like to place a delivery order:"];
+      let total = 0;
+      ids.forEach(id => {
+        const item = menuItems.find(m => m.id == id);
+        const qty = cart[id];
+        total += item.price * qty;
+        lines.push(`• ${item.name} x${qty} = NPR ${item.price * qty}`);
+      });
+      lines.push(`\nTotal: NPR ${total}`);
+      lines.push(`Delivery Address: ${addr}`);
+      window.open(`https://wa.me/9779828919180?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+    }
+
+    function sendTableBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('resName').value;
+      const guests = document.getElementById('resGuests').value;
+      const time = document.getElementById('resTime').value;
+      const note = document.getElementById('resNote').value || 'Standard Table';
+      const msg = `Namaste Daddy's Kitchen! 🥂 Table Reservation Request:\n• Name: ${name}\n• Guests: ${guests}\n• Time: ${time}\n• Note: ${note}`;
+      window.open(`https://wa.me/9779828919180?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Subtle 3D Ambient Particles
     const canvas = document.getElementById('bg-canvas');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 5;
-
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    // Aerodynamic 3D Wireframe Ring
-    const geometry = new THREE.TorusKnotGeometry(1.4, 0.34, 120, 16);
-    const material = new THREE.MeshStandardMaterial({
-      color: 0x22d3ee,
-      metalness: 0.85,
-      roughness: 0.2,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.2
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(1.4, 0.2, 0);
+    const geo = new THREE.TorusKnotGeometry(1.35, 0.32, 110, 16);
+    const mat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.16 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(1.5, 0.2, 0);
     scene.add(mesh);
 
-    const particlesCount = 200;
-    const posArray = new Float32Array(particlesCount * 3);
-    for (let i = 0; i < particlesCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 12;
-    }
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    const particlesMat = new THREE.PointsMaterial({
-      size: 0.03,
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.7
-    });
-    const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
-    scene.add(particlesMesh);
-
-    const light1 = new THREE.PointLight(0x22d3ee, 2.2);
-    light1.position.set(4, 4, 4);
-    const light2 = new THREE.PointLight(0x3b82f6, 1.5);
-    light2.position.set(-4, -3, 2);
-    scene.add(light1, light2);
-
-    let targetX = 0, targetY = 0;
-    window.addEventListener('pointermove', (e) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 1.4;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 1.4;
-    });
+    const light = new THREE.PointLight(0xfbbf24, 2);
+    light.position.set(4, 4, 4);
+    scene.add(light);
 
     function animate() {
       requestAnimationFrame(animate);
-      mesh.rotation.x += 0.004;
-      mesh.rotation.y += 0.006;
-      mesh.rotation.y += (targetX - mesh.rotation.y) * 0.03;
-      mesh.rotation.x += (targetY - mesh.rotation.x) * 0.03;
-      particlesMesh.rotation.y -= 0.0015;
+      mesh.rotation.x += 0.003;
+      mesh.rotation.y += 0.005;
       renderer.render(scene, camera);
     }
     animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale3d(1.02, 1.02, 1.02)`;
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)';
-      });
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('active');
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    function sendQuoteSMS(e) {
-      e.preventDefault();
-      const name = document.getElementById('clientName').value;
-      const car = document.getElementById('vehicleModel').value;
-      const service = document.getElementById('serviceSelect').value;
-      const msg = `Hi Flawless Detail! My name is ${name}. I'd like a quote for ${service} on my ${car}.`;
-      window.location.href = `sms:+12142805920?&body=${encodeURIComponent(msg)}`;
-    }
   </script>
 </body>
 </html>
